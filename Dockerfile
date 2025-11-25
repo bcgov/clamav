@@ -1,12 +1,12 @@
-FROM registry.access.redhat.com/ubi9/ubi
-ARG VERSION=1.0.5
+FROM registry.access.redhat.com/ubi10/ubi
+ARG VERSION=1.4.3
 
-LABEL name="ubi8-clamav" \
+LABEL name="ubi10-clamav" \
       vendor="Red Hat" \
       version="${VERSION}" \
       release="1" \
-      summary="UBI 9 ClamAV" \
-      description="ClamAV for UBI 9" \
+      summary="UBI 10 ClamAV" \
+      description="ClamAV for UBI 10" \
       maintainer="EPIC"
 
 RUN yum -y update
@@ -35,7 +35,7 @@ RUN chmod -R ug+rwx /var/log/clamav
 RUN chown -R 1001:0 /opt/app-root/src
 
 USER 1001
-
 EXPOSE 3310
 
 CMD freshclam && clamd
+
