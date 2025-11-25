@@ -38,4 +38,4 @@ USER 1001
 
 EXPOSE 3310
 
-CMD freshclam && clamd
+CMD ["sh", "-c", "freshclam && clamd"]
